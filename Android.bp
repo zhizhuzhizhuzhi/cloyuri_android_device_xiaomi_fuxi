@@ -1,0 +1,19 @@
+//
+// Copyright (C) 2024 Paranoid Android
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+}
+
+aconfig_values {
+    name: "aconfig_values-fuxi_kernel_capabilities",
+    package: "android.bpfprogs.flags",
+    srcs: ["build/release/aconfig/dmabuf_iterator.textproto"],
+}
+
+aconfig_value_set {
+    name: "aconfig_value_set-fuxi_kernel_capabilities",
+    values: ["aconfig_values-fuxi_kernel_capabilities"],
+}

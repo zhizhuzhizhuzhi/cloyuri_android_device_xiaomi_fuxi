@@ -1,0 +1,3 @@
+# Allow Xiaomi CamX/MIVI HAL callbacks back to the platform-signed MiuiCamera domain.
+binder_call(hal_camera_default, fuxi_camera_app)
+allow hal_camera_default fuxi_camera_app:fd use;

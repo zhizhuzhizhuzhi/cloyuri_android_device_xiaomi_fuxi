@@ -1,0 +1,3 @@
+
+# Sample GPU utilization for the system task monitor.
+allow system_server vendor_sysfs_kgsl:file { getattr open read };

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fuxi has a wakeup pickup sensor and screen-off optical UDFPS. -->
+    <bool name="config_doze_pickup_shows_udfps">true</bool>
+    <bool name="config_doze_single_tap_shows_udfps">true</bool>
+    <!-- Preferred max refresh rate at keyguard, if supported by the display. -->
+    <integer name="config_keyguardMaxRefreshRate">60</integer>
+    <!-- Negative disables the notification-only brightness floor. -->
+    <item name="doze_notification_pulse_brightness" format="float" type="dimen">0.059839617</item>
+</resources>
