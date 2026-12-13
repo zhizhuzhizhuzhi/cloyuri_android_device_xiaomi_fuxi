@@ -5,6 +5,12 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base_telephony.mk)
 TARGET_FWK_SUPPORTS_FULL_VALUEADDS := true
 PRODUCT_VENDOR_MOVE_ENABLED := true
 TARGET_BOARD_PLATFORM := kalama
+# The memory controller is mounted on the unified hierarchy.
+TARGET_QTI_UNIFIED_MEMORY_CGROUP := true
+# Keep the vendor pressure response but bound the boosted free-page target.
+PRODUCT_SYSTEM_PROPERTIES += ro.lmk.wmark_boost_cap=2
+# Require 2 GiB available and 1 GiB clean inactive file cache before deferring.
+PRODUCT_SYSTEM_PROPERTIES += ro.lmk.reclaim_guard_kb=2097152
 KERNEL_PREBUILT_DIR := device/xiaomi/fuxi-kernel
 TARGET_KERNEL_MODULES_PREBUILT := true
 $(call inherit-product, device/xiaomi/fuxi/device.mk)
@@ -32,6 +38,9 @@ PRODUCT_PACKAGES += \
 # SM8550 firmware provides the standard Wi-Fi HAL and lacks the newer CFR HAL.
 PRODUCT_PACKAGES += QtiWifiService
 
+# Keep software screen decorations in color on the Qualcomm display path.
+PRODUCT_SYSTEM_PROPERTIES += debug.sf.preserve_decor_colors=true
+
 # fuxi uses file-based encryption with KeyMint.
 PRODUCT_SOURCE_ROOT_DIRS += -vendor/qcom/opensource/commonsys/cryptfs_hw
 
@@ -58,3 +67,16 @@ $(call inherit-product, vendor/qcom/opensource/power/power-vendor-product.mk)
 
 # Qualcomm connectivity services load the vendor Wi-Fi client library.
 PRODUCT_PACKAGES += libwpa_client
+
+# The SM8850 CAF stack belongs to the independent pudding product.
+PRODUCT_SOURCE_ROOT_DIRS += \
+    -device/xiaomi/pudding \
+    -device/xiaomi/sm8850-common \
+    -vendor/xiaomi/pudding \
+    -vendor/xiaomi/sm8850-common \
+    -hardware/qcom-caf \
+    -vendor/qcom/sm8850 \
+    -hardware/xiaomi-telephony \
+    -vendor/qcom/opensource/libvmmem \
+    -vendor/qcom/opensource/libqspa \
+    -vendor/qcom/opensource/interfaces/fm/aidl

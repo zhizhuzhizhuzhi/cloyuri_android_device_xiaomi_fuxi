@@ -7,4 +7,15 @@
     <integer name="config_keyguardMaxRefreshRate">60</integer>
     <!-- Negative disables the notification-only brightness floor. -->
     <item name="doze_notification_pulse_brightness" format="float" type="dimen">0.059839617</item>
+    <integer name="doze_always_on_timeout">10000</integer>
+    <string-array name="config_pluginAllowlist" translatable="false">
+        <item>com.android.systemui</item>
+        <item>com.android.systemui.clocks.bignum</item>
+        <item>com.android.systemui.clocks.calligraphy</item>
+        <item>com.android.systemui.clocks.growth</item>
+        <item>com.android.systemui.clocks.inflate</item>
+        <item>com.android.systemui.clocks.metro</item>
+        <item>com.android.systemui.clocks.numoverlap</item>
+        <item>com.android.systemui.clocks.weather</item>
+    </string-array>
 </resources>

@@ -3,7 +3,7 @@ Device configuration for Xiaomi 13 (fuxi)
 
 The Xiaomi 13 is a flagship phone from Xiaomi.
 
-It was released in Decenber 2022.
+It was released in December 2022.
 
 ## Device specifications
 
@@ -30,3 +30,16 @@ Display | 1080 x 2400 pixels, 20:9 ratio (~414 ppi density), AMOLED, 120Hz, Dolb
 # SPDX-License-Identifier: Apache-2.0
 #
 ```
+
+## Cloyuri Android 17
+
+Build from the Android root with the matching SM8550 platform and Xiaomi
+vendor inputs, including the kernel and module set for fuxi.
+
+```sh
+bash build-cloyuri.sh --lunch cloyuri_fuxi_gapps-cp2a-userdebug -- fastbootpackage
+```
+
+The device selects touch sampling, display composition and memory-pressure
+thresholds. Hotspot controls are shared by Settings. Keep hardware channel
+and concurrency limits in the Wi-Fi resource overlays.

@@ -442,6 +442,7 @@
     </string-array>
     <string name="config_cloyuriGpuBusyPercentPath" translatable="false">/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/gpu_busy_percentage</string>
     <bool name="config_cloyuriThreeFingerScreenshotSupported">true</bool>
-    <bool name="config_cloyuriAdvancedHotspotSupported">true</bool>
     <string name="config_cloyuriDcDimmingService" translatable="false">com.xiaomi.settings/com.xiaomi.settings.display.DcDimmingService</string>
+    <!-- Show the global blur toggle when cross-window blur is supported. -->
+    <bool name="config_cloyuriGlobalBlurPreferenceEnabled">true</bool>
 </resources>
