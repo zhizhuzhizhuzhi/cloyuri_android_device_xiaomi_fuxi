@@ -5,14 +5,26 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base_telephony.mk)
 TARGET_FWK_SUPPORTS_FULL_VALUEADDS := true
 PRODUCT_VENDOR_MOVE_ENABLED := true
 TARGET_BOARD_PLATFORM := kalama
+# FTS over SPI and the Xiaomi touch interface are the paired kernel modules.
+TARGET_KALAMA_TOUCH_MODULES := fts_spi_xiaomi
+$(call soong_config_set,qti_thermal,board_sensors,//device/xiaomi/fuxi:fuxi_thermal_sensors)
 # The memory controller is mounted on the unified hierarchy.
 TARGET_QTI_UNIFIED_MEMORY_CGROUP := true
+# No legacy PTT, QVOP, QSEE proxy, eSE proxy, CHRE or modem logging binaries.
+TARGET_QTI_LEGACY_AUX_DAEMONS := false
 # Keep the vendor pressure response but bound the boosted free-page target.
 PRODUCT_SYSTEM_PROPERTIES += ro.lmk.wmark_boost_cap=2
 # Require 2 GiB available and 1 GiB clean inactive file cache before deferring.
 PRODUCT_SYSTEM_PROPERTIES += ro.lmk.reclaim_guard_kb=2097152
 KERNEL_PREBUILT_DIR := device/xiaomi/fuxi-kernel
 TARGET_KERNEL_MODULES_PREBUILT := true
+TARGET_PROVIDES_GNSS_CONFIG := true
+# Connectivity and CarrierConfig are AOSP packages in both editions.
+TARGET_USES_AOSP_OVERLAY_TARGETS := true
+# Use the same flexible userspace binaries as the other arm64 phones.
+# The board kernel and proprietary libraries continue to run at 4 KiB.
+PRODUCT_MAX_PAGE_SIZE_SUPPORTED := 16384
+PRODUCT_NO_BIONIC_PAGE_SIZE_MACRO := true
 $(call inherit-product, device/xiaomi/fuxi/device.mk)
 TARGET_COMMON_QTI_COMPONENTS := adreno alarm audio av bt display gps init overlay perf telephony usb wfd wlan
 TARGET_USE_AIDL_QTI_BT_AUDIO := true

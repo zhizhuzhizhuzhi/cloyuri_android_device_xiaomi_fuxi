@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: Apache-2.0
+
+genrule {
+    name: "fuxi_ueventd_config",
+    srcs: [
+        "//device/xiaomi/sm8550-common:sm8550_ueventd_base",
+        "ueventd.fuxi.rc",
+    ],
+    cmd: "cat $(in) > $(out)",
+    out: ["ueventd.fuxi.generated.rc"],
+}
+
+cc_library_headers {
+    name: "fuxi_model_headers",
+    recovery_available: true,
+    export_include_dirs: ["include"],
+}

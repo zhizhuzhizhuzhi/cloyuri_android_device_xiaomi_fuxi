@@ -1,0 +1,5 @@
+# Package selectors retain platform-certificate verification through seinfo.
+user=_app seinfo=platform name=com.android.camera domain=fuxi_camera_app type=app_data_file levelFrom=user
+user=_app seinfo=platform name=com.tencent.soter.soterserver domain=fuxi_soter_app type=app_data_file levelFrom=user
+
+# Fuxi touch control uses the existing device-parts policy.

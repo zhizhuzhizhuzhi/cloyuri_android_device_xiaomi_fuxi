@@ -1,0 +1,6 @@
+
+# Fuxi fingerprint HAL updates FOD touch state through this device.
+/dev/xiaomi-touch    0660    system    input
+
+# Fuxi read-only Qualcomm sleep-statistics ioctl provider.
+/dev/stats    0440    system    system

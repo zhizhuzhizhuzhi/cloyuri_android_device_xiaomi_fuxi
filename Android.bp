@@ -17,3 +17,9 @@ aconfig_value_set {
     name: "aconfig_value_set-fuxi_kernel_capabilities",
     values: ["aconfig_values-fuxi_kernel_capabilities"],
 }
+
+filegroup {
+    name: "fuxi_thermal_sensors",
+    srcs: ["thermal/BoardSensors.cpp"],
+    visibility: ["//vendor:__subpackages__"],
+}

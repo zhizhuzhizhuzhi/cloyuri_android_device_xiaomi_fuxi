@@ -43,3 +43,15 @@ bash build-cloyuri.sh --lunch cloyuri_fuxi_gapps-cp2a-userdebug -- fastbootpacka
 The device selects touch sampling, display composition and memory-pressure
 thresholds. Hotspot controls are shared by Settings. Keep hardware channel
 and concurrency limits in the Wi-Fi resource overlays.
+
+## Touch driver selection
+
+This product selects the FTS SPI and Xiaomi touch modules with
+TARGET_KALAMA_TOUCH_MODULES set to fts_spi_xiaomi. The release uses the
+validated prebuilt modules. For a standalone external driver build, pass
+TARGET_KALAMA_TOUCH_MODULES=fts_spi_xiaomi on the make command line too.
+A Goodix board selects goodix_xiaomi. The empty setting retains the generic
+Kalama profile. Product-name symbols do not select the hardware.
+
+From the Android source root, run the profile and propagation tests with
+python3 -B device/xiaomi/fuxi/tests/test_touch_profiles.py.

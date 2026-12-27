@@ -9,6 +9,13 @@ DEVICE_PATH := device/xiaomi/fuxi
 # Inherit from sm8550-common
 include device/xiaomi/sm8550-common/BoardConfigCommon.mk
 
+# Keep the SoC runtime variant with the shared system compiler baseline.
+TARGET_CPU_VARIANT_RUNTIME := $(TARGET_CPU_VARIANT)
+include vendor/cloyuri/config/BoardConfigArm64.mk
+
+# No secondary ABI. Install the standard 64-bit service and its matching init file.
+TARGET_DYNAMIC_64_32_MEDIASERVER := false
+
 # Display
 TARGET_SCREEN_DENSITY := 420
 
@@ -26,9 +33,12 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/configs/properties/vendor.prop
 # Only fuxi selects the stock SM8550 GNSS implementation.
 $(call soong_config_set_bool,qcom_gnss,use_prebuilt,true)
 
-# Fuxi-only PowerStats device node access and canonical ueventd input.
+# Board-specific app domains, service labels and device node access.
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
-$(call soong_config_set_bool,xiaomi_fuxi,power_stats,true)
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
+$(call soong_config_set,xiaomi_sm8550,ueventd_config,//device/xiaomi/fuxi:fuxi_ueventd_config)
+$(call soong_config_set,xiaomi_sm8550,model_headers,//device/xiaomi/fuxi:fuxi_model_headers)
 
 # Stock audio HAL uses the pre-speaker-layout audio_port_config ABI.
 $(call soong_config_set_bool,android_hardware_audio,skip_speaker_layout_channel_mask_field,true)
@@ -48,7 +58,6 @@ $(call soong_config_set_bool,cloyuri_vendor_compat,binder_trace,true)
 $(call soong_config_set,qcom_gnss,prebuilt_impl,//vendor/xiaomi/sm8550-common:android.hardware.gnss-aidl-impl-qti_sm8550)
 $(call soong_config_set_bool,qcom_display,use_prebuilt_composer,true)
 $(call soong_config_set,qtipower,display_config_interface,vendor.qti.hardware.display.config-V12-ndk)
-$(call soong_config_set_bool,cloyuri_gallery,disable_c2pa,true)
 $(call soong_config_set_bool,qtiwifi,disable_csi,true)
 
 # The vendor audio implementation uses the Qualcomm kernel UAPI headers.

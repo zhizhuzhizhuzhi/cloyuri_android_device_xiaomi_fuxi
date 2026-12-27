@@ -2,3 +2,7 @@
 /vendor/bin/hw/android\.hardware\.power\.stats-service\.fuxi    u:object_r:hal_power_stats_default_exec:s0
 /(odm|vendor/odm)/bin/hw/vendor\.xiaomi\.hardware\.vibratorfeature\.service    u:object_r:hal_vibrator_default_exec:s0
 /mnt/vendor/persist/haptics(/.*)?                                             u:object_r:vendor_persist_haptics_file:s0
+
+# Read-only factory Wi-Fi MAC input, distinct from generated /data/vendor/mac_addr.
+/mnt/vendor/persist/kiwi_v2 u:object_r:vendor_fuxi_wifi_factory_file:s0
+/mnt/vendor/persist/kiwi_v2/wlan_mac\.bin u:object_r:vendor_fuxi_wifi_factory_file:s0
